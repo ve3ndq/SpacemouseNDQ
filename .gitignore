@@ -1,0 +1,19 @@
+# Compiled object files
+*.o
+*.elf
+*.hex
+
+# Build directories
+build/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE directories
+.vscode/
+.idea/
