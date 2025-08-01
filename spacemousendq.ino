@@ -33,14 +33,32 @@
 
 int port[DOF] = { A0, A2, A6, A1, A3, A7 };
 
+/**
+ * coeff matrix maps raw sensor deltas into motion on each axis:
+ *  - Rows correspond to output motion axes: TX, TY, TZ, RX, RY, RZ.
+ *  - Columns correspond to sensor inputs for each DOF in order: TX_input, TY_input, TZ_input, RX_input, RY_input, RZ_input.
+ *  - A positive coeff[i][j] means the j-th sensor movement increases the i-th motion;
+ *    a negative value means it moves in the opposite direction.
+ *
+ * Example:
+ *   coeff[TX][RX] = -10: rotating the controller around X produces motion along -X (pan left).
+ *   coeff[TX][RZ] = 20: rotating around Z produces motion along +X (pan right).
+ */
 int coeff[DOF][DOF] = {
+  // TX_output: pan X receives contributions from rotations X, Y, Z
   {   0,   0,   0, -10, -10,  20 }, // TX
+  // TY_output: pan Y receives from rotations X, Y
   {   0,   0,   0, -17,  17,   0 }, // TY
+  // TZ_output: zoom uses direct Z input
   {  -3,  -3,  -3,   0,   0,   0 }, // TZ
+  // RX_output: orbit pitch uses TX and TY inputs
   {  -6,   6,   0,   0,   0,   0 }, // RX
+  // RY_output: orbit yaw uses TX and TZ inputs
   {   3,   3,  -6,   0,   0,   0 }, // RY
+  // RZ_output: (optional) roll uses rotational inputs
   {   0,   0,   0,   3,   3,   3 }, // RZ
 };
+
 
 int origin[DOF];
 int accX = 0, accY = 0, accWheel = 0;
